@@ -8,11 +8,12 @@
 This release has changes only on the semantic 
 ### Change in Endpoints:  
 
-|  | Endpoints                                   | Description                                       |
-|-------|---------------------------------------------|---------------------------------------------------|
-| 1     | `sessionservice/session` POST               | Create session                                    |
-| 2     | `sessionservice/sessions` GET               | List all sessions                                 |
-| 3     | `sessionservice/session/{session_id}` GET   | Get chat history for the specified session_id     |
+| Request Type | Endpoints                                   | Description                                       |
+|--------------|---------------------------------------------|---------------------------------------------------|
+| POST         | `sessionservice/session`                    | Create session                                    |
+| GET          | `sessionservice/sessions`                   | List all sessions                                 |
+| GET          | `sessionservice/session/{session_id}`       | Get chat history for the specified session_id     |
+
 
 
 ## `Beta 1.1.0` Release Notes  - 
@@ -20,14 +21,15 @@ This release has changes only on the semantic
 ### Description:
 The first release contains a couple of APIs to use Adonai services to chat using AI. The endpoints are as below:
 
-|  | Endpoints                   | Description                                                |
-|-------|-----------------------------|------------------------------------------------------------|
-| 1     | `/user/register`            | Create a new user                                          |
-| 2     | `/user/login`               | Login using username and password. Generates access and refresh tokens |
-| 3     | `/machine/register`         | Register a machine (requires authentication with user token) |
-| 4     | `/machine/token`            | Generates Access and Refresh Token for machine access (requires username, password, and api-key) |
-| 5     | `/machine/register`         | Use Refresh token to refresh access token                  |
-| 6     | `/session/create-session`   | Returns a session_id to be used for chatting               |
-| 7     | `/session/get-all-sessions` | Get a list of all sessions for the logged-in user          |
-| 8     | `/chatbot/{session_id}`     | Chat using the session_id generated. Send query as described in the Postman collection |
+
+| sr.no | Request Type | Endpoints                   | Description                                                |
+|-------|--------------|-----------------------------|------------------------------------------------------------|
+| 1     | POST         | `/user/register`            | Create a new user                                          |
+| 2     | POST         | `/user/login`               | Login using username and password. Generates access and refresh tokens |
+| 3     | POST         | `/machine/register`         | Register a machine (requires authentication with user token) |
+| 4     | POST         | `/machine/token`            | Generates Access and Refresh Token for machine access (requires username, password, and api-key) |
+| 5     | POST         | `/machine/register`         | Use Refresh token to refresh access token                  |
+| 6     | POST         | `/session/create-session`   | Returns a session_id to be used for chatting               |
+| 7     | GET          | `/session/get-all-sessions` | Get a list of all sessions for the logged-in user          |
+| 8     | GET          | `/chatbot/{session_id}`     | Chat using the session_id generated. Send query as described in the Postman collection |
 
