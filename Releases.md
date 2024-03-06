@@ -10,9 +10,11 @@ This release has changes only on the semantic
 
 | Request Type | Endpoints                                   | Description                                       |
 |--------------|---------------------------------------------|---------------------------------------------------|
-| POST         | `sessionservice/session`                    | Create session                                    |
-| GET          | `sessionservice/sessions`                   | List all sessions                                 |
-| GET          | `sessionservice/session/{session_id}`       | Get chat history for the specified session_id     |
+| POST         | `sessionservice/session`                    | Create session, was `sessionservice/create-session`|
+| GET          | `sessionservice/sessions`                   | List all sessions, was `sessionservice/get-all-sessions`|
+| GET          | `clientservice/users`                       | Get list of users, was `clientservice/userlist`|
+| GET          | `sessionservice/session/{session_id}`       | Get chat history for the specified session_id       |
+
 
 
 
@@ -32,4 +34,4 @@ The first release contains a couple of APIs to use Adonai services to chat using
 | 6     | POST         | `/session/create-session`   | Returns a session_id to be used for chatting               |
 | 7     | GET          | `/session/get-all-sessions` | Get a list of all sessions for the logged-in user          |
 | 8     | GET          | `/chatbot/{session_id}`     | Chat using the session_id generated. Send query as described in the Postman collection |
-
+| 9     | GET          | `/clientservice/userlist`  | Returns a list of users for the organization associated with the logged in user |
