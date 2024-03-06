@@ -1,4 +1,4 @@
-# Adonai- API Releases: 
+# AdonAI Insights- API Releases: 
  
 ![](https://github.com/Datawhispercouk/AdonAi-insights-pub/blob/main/assets/adonai_logo.png)
 
