@@ -1,8 +1,9 @@
 # Adonai- API Releases: 
-![Maitained](https://img.shields.io/badge/Maintained%3F-yes-green.svg) 
-
+ 
+![](https://github.com/Datawhispercouk/AdonAi-insights-pub/blob/main/assets/adonai_logo.png)
 
 ## `Beta 1.1.0`  Release Notes  - 
+![Maitained](https://img.shields.io/badge/Maintained%3F-yes-green.svg)  
 ### Description:
 This release has changes only on the semantic 
 ### Change in Endpoints:  
@@ -15,6 +16,7 @@ This release has changes only on the semantic
 
 
 ## `Beta 1.1.0` Release Notes  - 
+![Maitained](https://img.shields.io/badge/Maintained%3F-no-red.svg)  
 ### Description:
 The first release contains a couple of APIs to use Adonai services to chat using AI. The endpoints are as below:
 
