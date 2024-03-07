@@ -5,7 +5,10 @@
 ## `Beta 1.1.0`  Release Notes  - 
 ![Maitained](https://img.shields.io/badge/Maintained%3F-yes-green.svg)  
 ### Description:
-This release has changes only on the semantic 
+This release has changes only on the semantic changes and a new endpoint  for getting chat history. 
+
+The new port for the new release is  `8800`. Get your host-ip from Adonai Team!
+
 ### Change in Endpoints:  
 
 | Request Type | Endpoints                                   | Description                                       |
@@ -22,6 +25,8 @@ This release has changes only on the semantic
 ![Maitained](https://img.shields.io/badge/Maintained%3F-no-red.svg)  
 ### Description:
 The first release contains a couple of APIs to use Adonai services to chat using AI. The endpoints are as below:
+
+The port for the release is  `8900`. Get your host-ip from Adonai Team!
 
 
 | sr.no | Request Type | Endpoints                   | Description                                                |
