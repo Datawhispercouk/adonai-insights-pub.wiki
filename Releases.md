@@ -7,7 +7,7 @@
 ### Description:
 This release has changes only on the semantic changes and a new endpoint  for getting chat history. 
 
-The new port for the new release is  `8800`. Get your host-ip from Adonai Team!
+The staging port for the new release is  `8800`. This is a staging port for testing. After the testing period is over, the release would be deployed on the production port. Get your host-ip from Adonai Team!
 
 ### Change in Endpoints:  
 
@@ -26,7 +26,7 @@ The new port for the new release is  `8800`. Get your host-ip from Adonai Team!
 ### Description:
 The first release contains a couple of APIs to use Adonai services to chat using AI. The endpoints are as below:
 
-The port for the release is  `8900`. Get your host-ip from Adonai Team!
+The port for the production deployment is  `8900`. Get your host-ip from Adonai Team!
 
 
 | sr.no | Request Type | Endpoints                   | Description                                                |
