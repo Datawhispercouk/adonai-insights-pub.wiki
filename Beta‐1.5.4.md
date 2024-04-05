@@ -1,0 +1,138 @@
+
+# AdonAI Insights- API Release  `Beta-1.5.4`  
+
+# What's New ? :star: 
+With this new release we have bought in a pleothera of new features (and a few bug fixes :grin: )
+
+# Features 
+
+## Analytics 
+We have added a new channel to allow you to query your databases to answer your queries from the content in the tables. Our in house developed tech stack allows you to train our bot for your database, verify it and use it to chat using your own data in structured format. You can leverage it to get graphs as well as answer from the chatbot. 
+
+## VDS 
+**VDS**  stands for Virtual Data Spaces. In our earlier release orgs were unable to have multiple instances of data seperated from each other logically which could be edited and used for chat without affecting each other. This helps leverage the data fencing around different departments, hierarchy and divisions. Thus a set of user(s) can be assigned a vds within the confines of which the chatbot would be answering the questions. 
+
+![vds_design](https://dwassets.blob.core.windows.net/assets/vds_concept.png)
+
+## User Roles  and Permissions
+The platform has defined Roles for different kind of users. You can create users for any of the roles mentioned in the matrix below. Reach out to us for any custom roles! 
+
+| Permission            | Customer Admin (Role 4) | Data Admin (Role 3) | Power User (Role 2) | RAG Power User (Role 1) |
+|-----------------------|--------------------------|---------------------|---------------------|-------------------------|
+| UploadFile            | ✓                        | ✓                   | ✘                   | ✘                       |
+| DownloadFile          | ✓                        | ✓                   | ✘                   | ✘                       |
+| ViewFiles             | ✓                        | ✓                   | ✘                   | ✘                       |
+| DeleteFiles           | ✓                        | ✓                   | ✘                   | ✘                       |
+| CreateClient          | ✘                        | ✘                   | ✘                   | ✘                       |
+| UpdateClient          | ✘                        | ✘                   | ✘                   | ✘                       |
+| DeleteClient          | ✘                        | ✘                   | ✘                   | ✘                       |
+| GetClient             | ✓                        | ✘                   | ✘                   | ✘                       |
+| GetClientList         | ✘                        | ✘                   | ✘                   | ✘                       |
+| GetAPIKey             | ✓                        | ✘                   | ✘                   | ✘                       |
+| GetUsers              | ✓                        | ✘                   | ✘                   | ✘                       |
+| AddDBConfig           | ✓                        | ✓                   | ✘                   | ✘                       |
+| UpdateDBConfig        | ✓                        | ✓                   | ✘                   | ✘                       |
+| GetDBConfig           | ✓                        | ✓                   | ✘                   | ✘                       |
+| GetDBConfigProperty   | ✓                        | ✓                   | ✘                   | ✘                       |
+| ChatUnstructured      | ✓                        | ✓                   | ✓                   | ✓                       |
+| ChatStructured        | ✓                        | ✓                   | ✓                   | ✘                       |
+| CreateUser            | ✓                        | ✘                   | ✘                   | ✘                       |
+| CreateMachineUser     | ✓                        | ✘                   | ✘                   | ✘                       |
+| CreateSession         | ✓                        | ✓                   | ✓                   | ✓                       |
+| GetSession            | ✓                        | ✓                   | ✓                   | ✓                       |
+| GetSessions(list)     | ✓                        | ✓                   | ✓                   | ✓                       |
+| CreateAdminUser       | ✘                        | ✘                   | ✘                   | ✘                       |
+| CreateEmbeddings      | ✓                        | ✓                   | ✘                   | ✘                       |
+| TrainingAdministration| ✓                        | ✓                   | ✘                   | ✘                       |
+
+
+## Divisions 
+**Divisions** is a logical representation of a group of users which can be used to denote departments, hierarchy,etc. This divisions are then used to assign VDS such that each user doesnt need to be assigned a VDS. 
+
+## Chat History and chat context 
+Now your previous messages on a session can be retrieved and the previous messages can serve as context for your next question. You can ask follow up questions on the previous answers. 
+
+# Changes
+There are a couple of architectural changes in this release. 
+
+## Fileservice
+Fileservice APIs are now depreceated and won't be available for use. The files can be uploaded Via `VDS` APIs. 
+
+## Session Management 
+Sessions are linked with individual `VDS` , so while creating session, `vds_id` needs to be supplied while creating the session and once a session is created, the associated vds cannot be changed for that session. 
+
+# APIs 
+You can check all the APIs on Fast API Docs on  `{host_url}/docs`! 
+Below are few of the major API changes in this release!
+
+## Division:
+
+| Request Type | Endpoint                               | Description                   |
+|--------------|----------------------------------------|-------------------------------|
+| GET          | /divisionservice/division              | Get Division Details Entry    |
+| POST         | /divisionservice/division              | Create Division Entry         |
+| PUT          | /divisionservice/division/(division id)| Edit Division Endpoint        |
+| DELETE       | /divisionservice/division/(division_id)| Delete Division Endpoint      |
+| GET          | /divisionservice/division/(division_id)| Get Division Details Entry    |
+
+
+## Session and Chat:
+
+| Request Type | Endpoint                                      | Description                                   |
+|--------------|-----------------------------------------------|-----------------------------------------------|
+| POST         | /sessionservice/session                       | vds_id needs to be supplied for creating a session |
+| POST         | /chatservice/chatbot-rag/(session_id)        | Use the ragbot to query documents in the vds  |
+| POST         | /chatservice/chatbot-structured/(session_id) | Use the analytics bot to query databases in the vds |
+
+
+## VDS: 
+
+The VDS can be created using a vds name of your choice (unique). Once a VDS is created, it's data content can be changed by it's vds_id and it's name cannot be changed.  
+
+VDS has 2 types of data. RAG (*retrieval augmented generation*) for chat based on docs and Structured Data Source which imply database like SQL, MySQL, Snowflake etc. Each VDS can have multiple RAG files and a single data source (*we will introduce support for multiple data sources in future!*).  RAG in it's core works the same as it's previous releases, the only difference being the use of VDS RAG instead of file service.  
+
+The  Structured Data Source contain connection to a database. In order to train our models with the your data infrastructure, it needs to be trained. For training it there are 3 components to it:  
+
+a. `DDL Commands`  - DDL commands of the database needs to be generated. For MYSQL, we are able to generate the ddl commands automatically from the database. This API is part of `trainingservice`
+b. `DML` - This data is used to further increase the accuracy of the training. Currently it supports a excel file to train it. You need to use the  ` POST /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files` to upload file for a data source. If you are uploading a dml use the key `doc_type = "dml"`.  [ Sample DML File](https://dwassets.blob.core.windows.net/assets/dml_chinook.xlsx)  
+c. `DOC` - This trains the LLM to give better results in case of complex queries that involve joins and more precise naming conventions.  If you are uploading a doc use the key `doc_type = "doc"` .   [Sample Doc File](https://dwassets.blob.core.windows.net/assets/doc_chinook.txt)  
+
+Below are the endpoints! You can check out more info in `{host}/docs` !
+
+
+| Request Type | Endpoint                                                              | Description                                          |
+|--------------|-----------------------------------------------------------------------|------------------------------------------------------|
+| GET          | /vdsservice/vds                                                       | Create Vos                                           |
+| DELETE       | /vdsservice/vds                                                       | Delete Vide                                          |
+| GET          | /vdsservice/vds/list                                                  | List Vds                                             |
+| POST         | /vdsservice/vds/(vds_id)/structured_data_sources                      | Add Structured Data Sources for a vds (limited to 1 per vds) |
+| GET          | /vdsservice/vds/(vds_id)/structured_data_sources                      | List Datasources for a vds                          |
+| GET          | /vdsservice/vds/(vds_id)/structured_data_sources/{data_source_id}     | Get Data Source                                      |
+| DELETE       | /vdsservice/vds/(vds_id)/structured_data_sources/(data source id)     | Delete Structured Data Source                        |
+| POST         | /vdsservice/vds/(vds_id)/structured_data_sources/{data_source_id}/files | Upload files to a Data Source                       |
+| DELETE       | /vdeservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files| Delete Files Added to a data source                 |
+| GET          | /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files| List Files Added to a data source                   |
+| GET          | /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id)/files/download | Download Files added to a datasource       |
+| POST         | /vdsservice/vds/(vds_id/rag/files                                   | Upload Rag files                                     |
+| DELETE       | /vdservice/vds/(vds_id)/rag/files                                    | Delete Rag files                                     |
+| GET          | /vdsservice/vds/(vds_id}/rag/files                                   | Get list of files                                    |
+| GET          | /vdsservice/vds/(vds_id)/rag/files/download                          | Download Rag File                                    |
+| GET          | /vdsservice/vds/(vds_id)/(data_source_id}/db-connection              | Test the added DataSource          
+
+
+
+## Training :
+
+Once necessary docs are uploaded on VDS Data Source, you can use the APIs below to start training respective categories namely `ddl`, `dml` and `docs`. When all these are ready then you can trigger `/train-vanna-ai`
+to train the model as a whole and then you can use sessions chat service to chat with the chat apis. 
+
+| Request Type | Endpoint                                                           | Description                        |
+|--------------|--------------------------------------------------------------------|------------------------------------|
+| POST         | /trainingservice/{vds_id}/{data_source_id}/generate-ddl-commands   | Generate Ddl Commands for the added data source |
+| GET          | /trainingservice/{vds_id}/{data_source_id}/ddl-commands            | Get Ddl Commands for the data source |
+| GET          | /trainingservice/{vds_id}/{data_source_id}/dml-commands            | Get Dml Commands                    |
+| GET          | /trainingservice/{vds_id}/{data_source_id}/db-docs                 | Get Db Docs                        |
+| POST         | /trainingservice/{vds_id}/{data_source_id}/train-vanna-ai          | Train Vanna Ai                     |
+| DELETE       | /trainingservice/{vds_id}/{data_source_id}/training-data           | Remove Training Data               |
+| POST         | /trainingservice/{vds_id}/{data_source_id}/custom-sql              | Run Custom Sql                     |
+
