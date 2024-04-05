@@ -76,14 +76,6 @@ Below are few of the major API changes in this release!
 | GET          | /divisionservice/division/(division_id)| Get Division Details Entry    |
 
 
-## Session and Chat:
-
-| Request Type | Endpoint                                      | Description                                   |
-|--------------|-----------------------------------------------|-----------------------------------------------|
-| POST         | /sessionservice/session                       | vds_id needs to be supplied for creating a session |
-| POST         | /chatservice/chatbot-rag/(session_id)        | Use the ragbot to query documents in the vds  |
-| POST         | /chatservice/chatbot-structured/(session_id) | Use the analytics bot to query databases in the vds |
-
 
 ## VDS: 
 
@@ -136,3 +128,12 @@ to train the model as a whole and then you can use sessions chat service to chat
 | DELETE       | /trainingservice/{vds_id}/{data_source_id}/training-data           | Remove Training Data               |
 | POST         | /trainingservice/{vds_id}/{data_source_id}/custom-sql              | Run Custom Sql                     |
 
+## Session and Chat:
+
+| Request Type | Endpoint                                      | Description                                   |
+|--------------|-----------------------------------------------|-----------------------------------------------|
+| POST         | /sessionservice/session                       | vds_id needs to be supplied for creating a session |
+| POST         | /chatservice/chatbot-rag/(session_id)        | Use the ragbot to query documents in the vds  |
+| POST         | /chatservice/chatbot-structured/(session_id) | Use the analytics bot to query databases in the vds | 
+
+Once chat session is created you can use the chat service APIs to use respective chat service. The structured chat service also returns data figures that can be used to display charts. You can refer the `/docs` for more details on response.
