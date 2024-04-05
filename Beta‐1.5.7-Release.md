@@ -1,5 +1,5 @@
 
-# AdonAI Insights- API Release  `Beta-1.5.4`  
+# AdonAI Insights- API Release  `Beta-1.5.7`  
 
 # What's New ? :star: 
 With this new release we have bought in a pleothera of new features (and a few bug fixes :grin: )
