@@ -52,6 +52,15 @@ The platform has defined Roles for different kind of users. You can create users
 ## Chat History and chat context 
 Now your previous messages on a session can be retrieved and the previous messages can serve as context for your next question. You can ask follow up questions on the previous answers. 
 
+## Variables 
+You can define your own variables that can be used to filter your chat query results. Many more features around this. The use cases around variables are: 
+
+a. use variables on RAG files to filter chat results based on variable values. For eg: if a document has to be accessed by only a certain department, then that variable can be assigned to that file with the condition and then user can be assigned the same variables as well. Only if the condition satisfied the document would be considered for chat. 
+
+b. use variables to add certain conditions on structured data source. `department_id` can be a variable assigned in structured chat and the same variable would be then derived from the user metadata. The SQL query constructed would consider the condition using variables. 
+
+More instructions ahead!
+
 # Changes
 There are a couple of architectural changes in this release. 
 
@@ -65,7 +74,15 @@ Sessions are linked with individual `VDS` , so while creating session, `vds_id` 
 You can check all the APIs on Fast API Docs on  `{host_url}/docs`! 
 Below are few of the major API changes in this release!
 
+## User APIs
+| Request Type | Endpoint               | Description                 |
+|--------------|------------------------|-----------------------------|
+| POST         | /user/tags/{user_name} | Add Or Update Tags By User, it overrides whatever tags are there  |
+| GET          | /user/tags/{user_name} | Got Tags By User            |
+
+
 ## Division:
+
 
 | Request Type | Endpoint                               | Description                   |
 |--------------|----------------------------------------|-------------------------------|
@@ -77,17 +94,24 @@ Below are few of the major API changes in this release!
 
 
 
+
 ## VDS: 
 
 The VDS can be created using a vds name of your choice (unique). Once a VDS is created, it's data content can be changed by it's vds_id and it's name cannot be changed.  
 
 VDS has 2 types of data. RAG (*retrieval augmented generation*) for chat based on docs and Structured Data Source which imply database like SQL, MySQL, Snowflake etc. Each VDS can have multiple RAG files and a single data source (*we will introduce support for multiple data sources in future!*).  RAG in it's core works the same as it's previous releases, the only difference being the use of VDS RAG instead of file service.  
 
+VDS also has a concept of variables. When you define variables for vds, only those variables can be used in the RAG and the Data source.
+
+On RAG, to define variables for each file, you can use the file name in the API to add variables.
+
 The  Structured Data Source contain connection to a database. In order to train our models with the your data infrastructure, it needs to be trained. For training it there are 3 components to it:  
 
 a. `DDL Commands`  - DDL commands of the database needs to be generated. For MYSQL, we are able to generate the ddl commands automatically from the database. This API is part of `trainingservice`
 b. `DML` - This data is used to further increase the accuracy of the training. Currently it supports a excel file to train it. You need to use the  ` POST /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files` to upload file for a data source. If you are uploading a dml use the key `doc_type = "dml"`.  [ Sample DML File](https://dwassets.blob.core.windows.net/assets/dml_chinook.xlsx)  
 c. `DOC` - This trains the LLM to give better results in case of complex queries that involve joins and more precise naming conventions.  If you are uploading a doc use the key `doc_type = "doc"` .   [Sample Doc File](https://dwassets.blob.core.windows.net/assets/doc_chinook.txt)  
+
+On structured data source you could add variables as well!
 
 Below are the endpoints! You can check out more info in `{host}/docs` !
 
@@ -109,7 +133,11 @@ Below are the endpoints! You can check out more info in `{host}/docs` !
 | DELETE       | /vdservice/vds/(vds_id)/rag/files                                    | Delete Rag files                                     |
 | GET          | /vdsservice/vds/(vds_id}/rag/files                                   | Get list of files                                    |
 | GET          | /vdsservice/vds/(vds_id)/rag/files/download                          | Download Rag File                                    |
-| GET          | /vdsservice/vds/(vds_id)/(data_source_id}/db-connection              | Test the added DataSource          
+| GET          | /vdsservice/vds/(vds_id)/(data_source_id}/db-connection              | Test the added DataSource                            |
+| POST         | /vdsservice/vds/{vds_id}/rag/files/metadata                          | Add metadata for a file                               |
+| GET          | /vdsservice/vds/{vds_id}/rag/files/metadata                                    | Getmetadata for a file                               |
+
+
 
 
 
