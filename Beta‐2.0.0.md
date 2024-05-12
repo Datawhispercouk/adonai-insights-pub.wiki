@@ -168,4 +168,26 @@ to train the model as a whole and then you can use sessions chat service to chat
 
 Once chat session is created you can use the chat service APIs to use respective chat service. The structured chat service also returns data figures that can be used to display charts. You can refer the `/docs` for more details on response.
 
+The structured chat supports various kinds of charts. You can ask for the chart type in the query itself!
 
+The charts available are: 
+
+1. Scatter Plots
+2. Line Plots
+3. Bar Charts
+4. Pie Charts
+5. Box Plots
+6. Histograms
+7. Violin Plots
+8. Heatmaps
+9. 3D Scatter Plots
+10. 3D Surface Plots
+11. Bubble Charts
+12. Polar Charts
+13. Ternary Plots
+14. Funnel Charts
+15. Waterfall Charts
+16. Candlestick Charts
+17. Contour Plots
+18. Streamline Plots
+19. Choropleth Maps
