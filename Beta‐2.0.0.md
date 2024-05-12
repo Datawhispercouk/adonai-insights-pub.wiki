@@ -129,13 +129,15 @@ Below are the endpoints! You can check out more info in `{host}/docs` !
 | DELETE       | /vdeservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files| Delete Files Added to a data source                 |
 | GET          | /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files| List Files Added to a data source                   |
 | GET          | /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id)/files/download | Download Files added to a datasource       |
+| POST         | /vdsservice/vds/{vds_id}/structured_data_sources/{data_source_id}/variables  | Push variables for a datasource  (overwrite method)  |
+| GET          | /vdsservice/vds/{vds_id}/structured_data_sources/{data_source_id}/variables  | Get variables for a datasource    |
 | POST         | /vdsservice/vds/(vds_id/rag/files                                   | Upload Rag files                                     |
 | DELETE       | /vdservice/vds/(vds_id)/rag/files                                    | Delete Rag files                                     |
 | GET          | /vdsservice/vds/(vds_id}/rag/files                                   | Get list of files                                    |
 | GET          | /vdsservice/vds/(vds_id)/rag/files/download                          | Download Rag File                                    |
 | GET          | /vdsservice/vds/(vds_id)/(data_source_id}/db-connection              | Test the added DataSource                            |
-| POST         | /vdsservice/vds/{vds_id}/rag/files/metadata                          | Add metadata for a file                               |
-| GET          | /vdsservice/vds/{vds_id}/rag/files/metadata                                    | Getmetadata for a file                               |
+| POST         | /vdsservice/vds/{vds_id}/rag/files/metadata                          | Add metadata for a file  (overwrite method)          |
+| GET          | /vdsservice/vds/{vds_id}/rag/files/metadata                          | Getmetadata for a file                               |
 
 
 
@@ -165,3 +167,5 @@ to train the model as a whole and then you can use sessions chat service to chat
 | POST         | /chatservice/chatbot-structured/(session_id) | Use the analytics bot to query databases in the vds | 
 
 Once chat session is created you can use the chat service APIs to use respective chat service. The structured chat service also returns data figures that can be used to display charts. You can refer the `/docs` for more details on response.
+
+
