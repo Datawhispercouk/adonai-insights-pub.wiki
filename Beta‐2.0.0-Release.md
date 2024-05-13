@@ -57,8 +57,9 @@ Now your previous messages on a session can be retrieved and the previous messag
 
 Variables are customizable filters you can employ to manage access to your data within both unstructured and structured data environments. These variables enhance the security and relevance of query results across different channels:
 
-	a. Unstructured Data Channel (RAG Files): Define variables to control access to specific documents based on variable values. For instance, if a document is intended only for a particular department, you can assign a department-specific variable to that document. A user must have a matching variable assignment to access the document. This ensures that only authorized personnel can view sensitive or relevant files.
-	b. Structured Data Channel (Analytics): Use variables to impose conditions on structured data queries. For example, a variable such as `department_id` can be integrated into your SQL queries. This variable is derived from user metadata, and the SQL query will include conditions based on the variable to filter results appropriately.
+a. Unstructured Data Channel (RAG Files): Define variables to control access to specific documents based on variable values. For instance, if a document is intended only for a particular department, you can assign a department-specific variable to that document. A user must have a matching variable assignment to access the document. This ensures that only authorized personnel can view sensitive or relevant files.
+
+b. Structured Data Channel (Analytics): Use variables to impose conditions on structured data queries. For example, a variable such as `department_id` can be integrated into your SQL queries. This variable is derived from user metadata, and the SQL query will include conditions based on the variable to filter results appropriately.
 
 
 ## Usage Example:
