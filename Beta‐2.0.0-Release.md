@@ -54,11 +54,25 @@ The platform has defined Roles for different kind of users. You can create users
 Now your previous messages on a session can be retrieved and the previous messages can serve as context for your next question. You can ask follow up questions on the previous answers. 
 
 ## Variables 
-You can define your own variables that can be used to filter your chat query results. Many more features around this. The use cases around variables are: 
 
-a. use variables on RAG files to filter chat results based on variable values. For eg: if a document has to be accessed by only a certain department, then that variable can be assigned to that file with the condition and then user can be assigned the same variables as well. Only if the condition satisfied the document would be considered for chat. 
+Variables are customizable filters you can employ to manage access to your data within both unstructured and structured data environments. These variables enhance the security and relevance of query results across different channels:
 
-b. use variables to add certain conditions on structured data source. `department_id` can be a variable assigned in structured chat and the same variable would be then derived from the user metadata. The SQL query constructed would consider the condition using variables. 
+	a. Unstructured Data Channel (RAG Files): Define variables to control access to specific documents based on variable values. For instance, if a document is intended only for a particular department, you can assign a department-specific variable to that document. A user must have a matching variable assignment to access the document. This ensures that only authorized personnel can view sensitive or relevant files.
+	b. Structured Data Channel (Analytics): Use variables to impose conditions on structured data queries. For example, a variable such as `department_id` can be integrated into your SQL queries. This variable is derived from user metadata, and the SQL query will include conditions based on the variable to filter results appropriately.
+
+
+## Usage Example:
+
+Consider a scenario where you want a specific department or merchant to access both generic documents relevant to all merchants and contractual documents specific to that particular merchant. Additionally, you may want the merchant to view only their transactions from a transactions table.
+
+To achieve this, you would define a variable named `merchant_id`. The customer administrator can then set this variable’s value for each user, linking each to a specific merchant ID. The variable can be set to “*” for users authorised to view all documents.
+
+When creating a Virtual Data Space (VDS)—let’s call it “Merchants”—you can assign the `merchant_id` variable. Now, whenever a document is uploaded and indexed by the AI, you can specify who can view the document: “*” for all users or a specific `merchant_id` for restricted access.
+
+The same approach applies to the Analytics. When querying the transactions table, the system ensures that only records pertinent to the assigned `merchant_id` are considered, maintaining data privacy and relevancy.
+
+This method of using variables allows for precise control over document and data access, tailored to the needs of different users and departments within your organization. 
+
 
 More instructions ahead!
 
