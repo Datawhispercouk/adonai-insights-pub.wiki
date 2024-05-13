@@ -68,7 +68,7 @@ There are a couple of architectural changes in this release.
 Fileservice APIs are now depreceated and won't be available for use. The files can be uploaded Via `VDS` APIs. 
 
 ## Session Management 
-The sessions earlier would point to the same data source which was static. Sessions are linked with individual `VDS` , so while creating session, `vds_id` needs to be supplied while creating the session and once a session is created, the associated vds cannot be changed for that session. 
+The sessions earlier would point to the same data source which was static. Now Sessions are linked with individual `VDS , so while creating session, `vds_id` needs to be supplied while creating the session and once a session is created, the associated vds cannot be changed for that session. 
 
 Now session POST endpoint uses body below: 
 ```
