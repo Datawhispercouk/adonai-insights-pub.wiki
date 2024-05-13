@@ -10,7 +10,8 @@ With this new release we have bought in a pleothera of new features (and a few b
 We have added a new channel to allow you to query your databases to answer your queries from the content in the tables. Our in house developed tech stack allows you to train our bot for your database, verify it and use it to chat using your own data in structured format. You can leverage it to get graphs as well as answer from the chatbot. 
 
 ## VDS 
-**VDS**  stands for Virtual Data Spaces. In our earlier release orgs were unable to have multiple instances of data seperated from each other logically which could be edited and used for chat without affecting each other. This helps leverage the data fencing around different departments, hierarchy and divisions. Thus a set of user(s) can be assigned a vds within the confines of which the chatbot would be answering the questions. 
+A **Virtual Data Space (VDS)** is an advanced digital framework designed to manage and regulate access to various data storage types and formats within an organization. It acts as a virtual layer that integrates diverse data sources, ranging from structured channels such as databases like SQL or MySQL, to unstructured data including documents and files used in Retrieval Augmented Generation (RAG) systems.
+The core purpose of a VDS is to centralize and streamline access to data, ensuring that information is consistently available, secure, and usable across different groups of users. By providing a unified interface for data management, a VDS offers a secure environment tailored to specific user needs. This setup not only improves the usability of data but also maintains high security standards and enhances operational efficiency across the organization.
 
 ![vds_design](https://dwassets.blob.core.windows.net/assets/vds_concept.png)
 
