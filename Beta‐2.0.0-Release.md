@@ -74,6 +74,11 @@ Sessions are linked with individual `VDS` , so while creating session, `vds_id` 
 You can check all the APIs on Fast API Docs on  `{host_url}/docs`! 
 Below are few of the major API changes in this release!
 
+## Machine APIs
+| Request Type | Endpoint               | Description                 |
+|--------------|------------------------|-----------------------------|
+| POST         | /machine/login  |This API was /machine/token, it is renamed for uniformity  |
+
 ## User APIs
 | Request Type | Endpoint               | Description                 |
 |--------------|------------------------|-----------------------------|
