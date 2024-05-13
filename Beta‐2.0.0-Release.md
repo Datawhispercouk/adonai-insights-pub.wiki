@@ -2,21 +2,21 @@
 # AdonAI Insights- API Release  `Beta-2.0.0`  
 
 # What's New ? :star: 
-With this new release we have bought in a pleothera of new features (and a few bug fixes :grin: )
+With this new release, we have bought in a plethora of new features (and a few bug fixes :grin: )
 
 # Features 
 
 ## Analytics 
-We have added a new channel to allow you to query your databases to answer your queries from the content in the tables. Our in house developed tech stack allows you to train our bot for your database, verify it and use it to chat using your own data in structured format. You can leverage it to get graphs as well as answer from the chatbot. 
+We have added a new channel allowing you to query your databases to answer your queries from the table content. Our in-house developed tech stack allows you to train our bot for your database, verify it and use it to chat using your own data in a structured format. You can leverage it to get graphs and answers from the chatbot. 
 
 ## VDS 
-A **Virtual Data Space (VDS)** is an advanced digital framework designed to manage and regulate access to various data storage types and formats within an organization. It acts as a virtual layer that integrates diverse data sources, ranging from structured channels such as databases like SQL or MySQL, to unstructured data including documents and files used in Retrieval Augmented Generation (RAG) systems.
-The core purpose of a VDS is to centralize and streamline access to data, ensuring that information is consistently available, secure, and usable across different groups of users. By providing a unified interface for data management, a VDS offers a secure environment tailored to specific user needs. This setup not only improves the usability of data but also maintains high security standards and enhances operational efficiency across the organization.
+A **Virtual Data Space (VDS)** is an advanced digital framework designed to manage and regulate access to various data storage types and formats within an organization. It acts as a virtual layer that integrates diverse data sources, ranging from structured channels such as databases like SQL or MySQL, to unstructured data, including documents and files used in Retrieval Augmented Generation (RAG) systems.
+The core purpose of a VDS is to centralize and streamline access to data, ensuring that information is consistently available, secure, and usable across different groups of users. A VDS offers a secure environment tailored to specific user needs by providing a unified interface for data management. This setup not only improves the usability of data but also maintains high security standards and enhances operational efficiency across the organization.
 
 ![vds_design](https://dwassets.blob.core.windows.net/assets/vds_concept.png)
 
 ## User Roles  and Permissions
-The platform has defined Roles for different kind of users. You can create users for any of the roles mentioned in the matrix below. Reach out to us for any custom roles! 
+The platform has defined Roles for different kinds of users. You can create users for any of the roles mentioned in the matrix below. Reach out to us for any custom roles! 
 
 | Permission            | Customer Admin (Role 4) | Data Admin (Role 3) | Power User (Role 2) | RAG Power User (Role 1) |
 |-----------------------|--------------------------|---------------------|---------------------|-------------------------|
@@ -125,23 +125,29 @@ Below are few of the major API changes in this release!
 
 ## VDS: 
 
-The VDS can be created using a vds name of your choice (unique). Once a VDS is created, it's data content can be changed by it's vds_id and it's name cannot be changed.  
+A Virtual Data Space (VDS) is an advanced digital framework designed to manage and regulate access to various data storage types and formats within an organization. It acts as a virtual layer that integrates diverse data sources, ranging from structured channels such as databases like SQL or MySQL, to unstructured data including documents and files used in Retrieval Augmented Generation (RAG) systems.
 
-VDS has 2 types of data. RAG (*retrieval augmented generation*) for chat based on docs and Structured Data Source which imply database like SQL, MySQL, Snowflake etc. Each VDS can have multiple RAG files and a single data source (*we will introduce support for multiple data sources in future!*).  RAG in it's core works the same as it's previous releases, the only difference being the use of VDS RAG instead of file service.  
+The core purpose of a VDS is to centralize and streamline access to data, ensuring that information is consistently available, secure, and usable across different groups of users. By providing a unified interface for data management, a VDS offers a secure environment tailored to specific user needs. This setup not only improves data usability but also maintains high-security standards and enhances operational efficiency across the organization.
 
-VDS also has a concept of variables. When you define variables for vds, only those variables can be used in the RAG and the Data source.
+## VDS Usage 
+
+The VDS can be created using a VDS name of your choice (unique). Once a VDS is created, its data content can be changed by its vds_id, and its name cannot be changed.  
+
+A VDS has two types of data. RAG (*retrieval augmented generation*) for chat based on docs and Structured Data Sources, which imply databases like SQL, MySQL, etc. Each VDS can have multiple RAG files and a single data source (*we will introduce support for multiple data sources in future!*).  RAG in it's core works the same as it's previous releases, the only difference being the use of VDS RAG instead of file service.  
+
+VDS also has a concept of variables. When you define variables for VDs, only those variables can be used in the RAG and the Data source.
 
 On RAG, to define variables for each file, you can use the file name in the API to add variables.
 
-The  Structured Data Source contain connection to a database. In order to train our models with the your data infrastructure, it needs to be trained. For training it there are 3 components to it:  
+The  Structured Data Source contain a connection to a database. To train our models with your data infrastructure, it needs to be trained. For training, there are 3 components to it:  
 
-a. `DDL Commands`  - DDL commands of the database needs to be generated. For MYSQL, we are able to generate the ddl commands automatically from the database. This API is part of `trainingservice`
-b. `DML` - This data is used to further increase the accuracy of the training. Currently it supports a excel file to train it. You need to use the  ` POST /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files` to upload file for a data source. If you are uploading a dml use the key `doc_type = "dml"`.  [ Sample DML File](https://dwassets.blob.core.windows.net/assets/dml_chinook.xlsx)  
-c. `DOC` - This trains the LLM to give better results in case of complex queries that involve joins and more precise naming conventions.  If you are uploading a doc use the key `doc_type = "doc"` .   [Sample Doc File](https://dwassets.blob.core.windows.net/assets/doc_chinook.txt)  
+a. `DDL Commands`—The database's DDL commands need to be generated. For MYSQL, we can generate the DDL commands automatically from the database. This API is part of `trainingservice`
+b. `DML` - This data is used to increase the accuracy of the training further. Currently, it supports an Excel file to train it. You must use the  ` POST /vdsservice/vds/(vds_id}/structured_data_sources/(data_source_id}/files` to upload a file for a data source. If you upload a DML use the key `doc_type = "dml"`.  [ Sample DML File](https://dwassets.blob.core.windows.net/assets/dml_chinook.xlsx)  
+c. `DOC` - This trains the LLM to give better results for complex queries involving joins and more precise naming conventions.  If you upload a doc, use the key `doc_type = "doc"`.   [Sample Doc File](https://dwassets.blob.core.windows.net/assets/doc_chinook.txt)  
 
-On structured data source you could add variables as well!
+You could add variables to structured data sources as well!
 
-Below are the endpoints! You can check out more info in `{host}/docs` !
+Below are the endpoints! You can check out more info in `{host}/docs`!
 
 
 | Request Type | Endpoint                                                              | Description                                          |
