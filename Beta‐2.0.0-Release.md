@@ -168,7 +168,7 @@ to train the model as a whole and then you can use sessions chat service to chat
 | GET          | /trainingservice/{vds_id}/{data_source_id}/ddl-commands            | Get Ddl Commands for the data source |
 | GET          | /trainingservice/{vds_id}/{data_source_id}/dml-commands            | Get Dml Commands                    |
 | GET          | /trainingservice/{vds_id}/{data_source_id}/db-docs                 | Get Db Docs                        |
-| POST         | /trainingservice/{vds_id}/{data_source_id}/train-vanna-ai          | Train Vanna Ai                     |
+| POST         | /trainingservice/{vds_id}/{data_source_id}/training          | Train with database                     |
 | DELETE       | /trainingservice/{vds_id}/{data_source_id}/training-data           | Remove Training Data               |
 | POST         | /trainingservice/{vds_id}/{data_source_id}/custom-sql              | Run Custom Sql                     |
 
