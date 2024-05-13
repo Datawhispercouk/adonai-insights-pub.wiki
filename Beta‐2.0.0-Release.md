@@ -205,3 +205,16 @@ The charts available are:
 17. Contour Plots
 18. Streamline Plots
 19. Choropleth Maps
+
+
+## Variables:
+Variables
+Variables are customizable filters you can employ to manage access to your data within both unstructured and structured data environments. These variables enhance the security and relevance of query results across different channels:
+a. Unstructured Data Channel (RAG Files): Define variables to control access to specific documents based on variable values. For instance, if a document is intended only for a particular department, you can assign a department-specific variable to that document. A user must have a matching variable assignment to access the document. This ensures that only authorized personnel can view sensitive or relevant files.
+b. Structured Data Channel (Analytics): Use variables to impose conditions on structured data queries. For example, a variable such as `department_id` can be integrated into your SQL queries. This variable is derived from user metadata, and the SQL query will include conditions based on the variable to filter results appropriately.
+usage Example:
+Consider a scenario where you want a specific department or merchant to access both generic documents relevant to all merchants and contractual documents specific to that particular merchant. Additionally, you may want the merchant to view only their transactions from a transactions table.
+To achieve this, you would define a variable named `merchant_id`. The customer administrator can then set this variable’s value for each user, linking each to a specific merchant ID. For users authorized to view all documents, the variable can be set to “*”.
+When creating a Virtual Data Space (VDS)—let’s call it “Merchants”—you can assign the `merchant_id` variable. Now, whenever a document is uploaded and indexed by the AI, you can specify who can view the document: “*” for all users or a specific `merchant_id` for restricted access.
+The same approach applies to the Analytics. When querying the transactions table, the system ensures that only records pertinent to the assigned `merchant_id` are considered, maintaining data privacy and relevancy.
+This method of using variables allows for precise control over document and data access, tailored to the needs of different users and departments within your organization. 
