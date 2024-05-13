@@ -119,7 +119,9 @@ Below are the endpoints! You can check out more info in `{host}/docs` !
 | Request Type | Endpoint                                                              | Description                                          |
 |--------------|-----------------------------------------------------------------------|------------------------------------------------------|
 | GET          | /vdsservice/vds                                                       | Create Vos                                           |
-| DELETE       | /vdsservice/vds                                                       | Delete Vide                                          |
+| DELETE       | /vdsservice/vds                                                       | Delete Vds                                          |
+| GET          |  /vdsservice/vds/{vds_id}                                             | Get VDS details for a vds                            |
+| PUT          |  /vdsservice/vds/{vds_id}                                             | Update VDS details for a vds (only tags)                       |
 | GET          | /vdsservice/vds/list                                                  | List Vds                                             |
 | POST         | /vdsservice/vds/(vds_id)/structured_data_sources                      | Add Structured Data Sources for a vds (limited to 1 per vds) |
 | GET          | /vdsservice/vds/(vds_id)/structured_data_sources                      | List Datasources for a vds                          |
