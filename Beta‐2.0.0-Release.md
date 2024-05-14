@@ -181,7 +181,7 @@ Below are the endpoints! You can check out more info in `{host}/docs`!
 
 ## Training :
 
-Once necessary docs are uploaded on VDS Data Source, you can use the APIs below to start training respective categories namely `ddl`, `dml` and `docs`. When all these are ready then you can trigger `/train-vanna-ai`
+Once necessary docs are uploaded on VDS Data Source, you can use the APIs below to start training respective categories namely `ddl`, `dml` and `docs`. When all these are ready then you can trigger `/training`
 to train the model as a whole and then you can use sessions chat service to chat with the chat apis. 
 
 | Request Type | Endpoint                                                           | Description                        |
