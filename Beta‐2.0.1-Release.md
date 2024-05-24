@@ -6,6 +6,55 @@ This Release is all about fixes (sad but yes). We are bringing in quality checks
 
 <img src="https://user-images.githubusercontent.com/74038190/221352995-5ac18bdf-1a19-4f99-bbb6-77559b220470.gif" width="400">
 
+
+# Changes 
+1. `POST` `/variableservice/variables`  - The body now takes in a default value for the variable as well. Sample Body : 
+```
+    {
+        "variable_name" : "merchant_id",
+        "variable_description" : "this id is used to assign a merchant_id",
+        "default_value" : "*"
+    },
+    {
+        "variable_name" : "staff_id",
+        "variable_description" : "this id is used to assign a staff_id",
+        "default_value" : "*"
+    }
+```
+2. `GET` `/variableservice/variables`  - The API returns the default value of the variable. Sample Response: 
+```
+{
+    "results": [
+        {
+            "id": "647417a0-82f2-4897-a0c2-d77e97ee8786",
+            "variable_name": "staff_id",
+            "variable_description": "this id is used to assign a staff_id",
+            "variable_type": "Custom",
+            "default_value": "*"
+        },
+        {
+            "id": "80d18424-2ccd-428c-aee6-3bc6bcb933fb",
+            "variable_name": "merchant_id",
+            "variable_description": "this id is used to assign a merchant_id",
+            "variable_type": "Custom",
+            "default_value": "*"
+        },
+        {
+            "id": "d65c3c5f-fc19-45ee-b0bb-80612c8b683c",
+            "variable_name": "sys_terminal_id",
+            "variable_description": "this id is used to assign a sys_terminal_id",
+            "variable_type": "Custom",
+            "default_value": "*"
+        }
+    ],
+    "message": "Variable list fetched successfully",
+    "page": 1,
+    "size": 10,
+    "total_pages": 1,
+    "total_items": 3
+}
+```
+
 # Fixes: 
 1. Variables/Tags Feature is enabled!  
 
