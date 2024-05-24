@@ -1,4 +1,4 @@
-# AdonAI Insights- API Release  `Beta-2.0.1`  
+# AdonAI Insights- API Release  `Beta-2.0.2`  
 
 # What's New ? :star: 
 This Release is all about fixes (sad but yes). We are bringing in quality checks and `Invariants` to ensure robust workflows. 
