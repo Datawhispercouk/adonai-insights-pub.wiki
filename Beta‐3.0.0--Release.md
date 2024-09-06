@@ -72,6 +72,14 @@ To disable voice input for all the users in the organisation, Customer Admins ca
 
 We have added scale in and scale out capabilities to better address the growing user base. We are continously working on infrastructure to ensure best experience for you! Also we have adopted a distributed Vector Database which means your embeddings are much more faster and reliable!
 
+##  Widget 
+The widget has the following changes: 
+1.  Use of Voice
+2.  User Login instead of machine. This goes in line with User Types mentioned below
+3.  Change CSS appearance .
+4.  Custom Labels
+
+
 
 # Changes 
 
@@ -235,8 +243,23 @@ This API returns the information for a session which also contained the chat his
 
 In the new response you see that each object in chat history is now a `message` and not an `interaction`. These changes will be live with the release and the older API responses `won't be supported!`
 
-### c. **/chatservice/list-channels?page=1&size=10**
+### c. **GET /chatservice/list-channels?page=1&size=10**
 
 This list channels API now supports pagination! 
+
+### d. **GET /vdsservice/vds/{vds_id}** and  **GET **/vdsservice/vds/list****
+
+The response for vds info has their labels/keys changed: 
+
+```
+1.  `vds_id` → `id`
+    
+2.  `vds_name` → `title` 
+```
+
+
+
+
+
 
 
