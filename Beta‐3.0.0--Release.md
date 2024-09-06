@@ -241,7 +241,9 @@ This API returns the information for a session which also contained the chat his
 }
 ```
 
-In the new response you see that each object in chat history is now a `message` and not an `interaction`. These changes will be live with the release and the older API responses `won't be supported!`
+In the new response you see that each object in chat history is now a `message` and not an `interaction`. These changes will be live with the release and the older API responses `won't be supported!` 
+
+The same responses would be on all assistants/channels like analytics.
 
 ### c. **GET /chatservice/list-channels?page=1&size=10**
 
