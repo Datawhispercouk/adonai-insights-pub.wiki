@@ -81,9 +81,10 @@ We have added scale in and scale out capabilities to better address the growing 
 ##  Widget 
 The widget has the following changes: 
 1.  Use of Voice
-2.  User Login instead of machine. This goes in line with User Types mentioned below
-3.  Change CSS appearance .
-4.  Custom Labels
+2. Customization Options: Implement the ability for customers to modify the background text of the widget.
+3. Updated Disclaimer Text: Update the bottom text of the widget to: “Powered by DataWhisper®. DataWhisper can make mistakes. Please double-check responses.”
+4. Login Support: The widget must support both machine login and user login, ensuring that merchants use machine login and partners use user login.
+5. Analytics Channel Control: Implement a feature to temporarily disable the analytics channel within the widget. Users should be able to specify which agents/channels are allowed when calling the widget.
 
 
 
