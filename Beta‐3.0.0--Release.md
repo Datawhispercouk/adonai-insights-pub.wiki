@@ -47,6 +47,12 @@ You can assign the `input_pipeline` and `output_pipeline` accordingly. Keep in m
 
 You can assign these pipelines using `edit VDS API` as well which would be described later!  
 
+Below is a GIF showing the overall process of creating a safeguard > creating a pipeline > assigning to a VDS 
+
+![guardian_shield_gif](https://dwassets.blob.core.windows.net/assets/release_notes_media/Create%20safeguard%20pipeline%20%20guardian%20shield.gif)
+
+In the GIF, first the company policies were created. You can create policy out of the policies that DataWhisper offers. Then you also assign a VDS which contains the documents that the policy will use to assess the content. Then pipelines are created and then assigned. 
+
 You can reach out to us for any assistance regarding usage of Guardianshield. 
 
 
