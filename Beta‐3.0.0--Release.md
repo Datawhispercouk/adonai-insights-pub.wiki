@@ -64,6 +64,10 @@ We listened to feedback and we have added few new features under VDS.
 
 Both these options are available under   `Data Sources`  > `VDS Management`  >  `VDS You want to edit`  > `Edit Icon`. 
 
+You can refer the GIF below: 
+
+![VDS Mods Gif](https://dwassets.blob.core.windows.net/assets/release_notes_media/VDS%20Mods.gif)
+
 You can edit these using API too. API definitions later!
 
 ## Voice Input 
