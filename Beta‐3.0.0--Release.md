@@ -71,8 +71,15 @@ Conversational Chat assistant is available now, it allows you to ask questions a
 
 To try out voice feature, click the Voice button on left of the send button on the chat screen. It starts the voice assistant. 
 
+![Voice Assistant tutorial](https://dwassets.blob.core.windows.net/assets/release_notes_media/Voice%20assistant.gif)
 
-To disable voice input for all the users in the organisation, Customer Admins can go to `Company Settings` > `Voice feature`. This toggle enables/disables voice feature for all the users. This feature is available **only** via the UI at the moment. We will be rolling out the code snippets for Widget as well!
+
+To disable voice input for all the users in the organisation, Customer Admins can go to `Company Settings` > `Voice feature`. This toggle enables/disables voice feature for all the users. This feature is available **only** via the UI at the moment. 
+
+![voice enable disable tutorial gif](https://dwassets.blob.core.windows.net/assets/release_notes_media/voice%20enable.gif)
+
+
+We will be rolling out the code snippets for Widget as well!
 
 ## Scalable Infrastructure 
 
@@ -98,9 +105,31 @@ a. `internal` users are those who can login to the platform directly
 b. `external` users are those who login to the platform but through other means like widget, app,etc. 
 c. `machine` users are machines who sit on a specific device. The users who interact with it don't `login` to that device. Eg : Terminal machines,etc. 
 
- We will be coming in with more customisations which allow you to better play around with these usertypes with respect to access and functionality. 
+We will be coming in with more customisations which allow you to better play around with these usertypes with respect to access and functionality. 
 
 From this release it also implies that the `machine` users won't be able to the platform UI. They can only use it via the API Key.
+
+This `IsHuman` flag is discontinued and UserType will be used for all purposes of user creation and listing users. For eg: 
+
+1. `/user/register` Json input body is now as follows: 
+```json
+{
+    "FullName": "User Full Name",
+    "UserName": "someusername",
+    "Password": "password123",
+    "EmailAddress": "user@test.com",
+    "DivisionID": 2,
+    "UserType" : "machine",             // this could be internal, external or machine
+    "RoleID": 2
+}
+``` 
+
+2. `/clientservice/users?user_type=?&full_name=?&division_id=?&username=?`
+
+This API also uses `user_type` as query param instead of `is_human`. Also you have better filters now for searching among users like: Fullname, UserType, Username and Division! See the GIF below: 
+
+![UserFilter Platform GIF](https://dwassets.blob.core.windows.net/assets/release_notes_media/User%20Filters.gif)
+
 
 ## 2.  Chat Changes 
 
