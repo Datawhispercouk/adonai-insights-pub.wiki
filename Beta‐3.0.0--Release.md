@@ -2,7 +2,9 @@
 # Smart Insights- API Release Beta-3.0.0
 
 # What's new? 🔥  
-We’ve been all ears to your feedback, and we’re not stopping there! We’re on a mission to make our product not just better, but unstoppable. 🚀 Our latest release is packed with power moves, amping up the platform’s muscle in both performance and data storage. But wait, there’s more—we’ve added some shiny new toys to keep you coming back for more! 🎊 
+The release notes for Datawhisper SmartInsights Beta-3.0.0 highlight several key updates, including the introduction of GuardianShield for policy compliance, enhancements to Virtual Data Sources (VDS), the addition of voice input features, and infrastructure scalability improvements. There are also changes to user types, chat APIs, and session management, emphasizing improved security and performance. The new release also includes modified API response structures to better support future updates.
+
+
 
 # Features
 ## Guardianshield  :rotating_light: : 
