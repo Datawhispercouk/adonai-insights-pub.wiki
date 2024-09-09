@@ -7,10 +7,14 @@ The release notes for Datawhisper SmartInsights Beta-3.0.0 highlight several key
 
 
 # Features
-## Guardianshield  :rotating_light: : 
-This is a new and important feature through which you can keep your chats compliant with your business policies, state laws,etc. It works in real time to make sure the conversations by both `user` and the `chatbot` don't violate certain rules. We have implemented it in  form of `input_pipelines` and `output_pipelines`. Each pipeline is a customisable set of policies that you implement over chat.  `input_pipelines`  are policies that check the human input for any kind of violation and `output_pipelines` check if the AI chatbot violates any of the policies attached on `output_pipelines`. 
+## Guardianshield  :rotating_light:
 
-Upon Violation, the guardian shield responds in a few different ways.  
+**GuardianShield** ensures that conversations between users and the chatbot comply with business policies, state laws, and regulations in real time. It uses `input_pipelines` and `output_pipelines`, which are customizable sets of policies applied to chats. 
+
+- **`input_pipelines`**: Check user inputs for any violations.
+- **`output_pipelines`**: Ensure chatbot responses comply with the defined policies.
+
+Upon detecting a violation, GuardianShield can respond in various ways depending on the configured settings, such as blocking inputs, suggesting corrections, or modifying responses.
 
 For `input_pipelines` the responses are :  
 a. `Block`    : Completely block the input from the user to the chatbot without giving the user any explaination of how to improve the input. These could be used in case of forbidden topics that are strictly no-no.
