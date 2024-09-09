@@ -39,10 +39,10 @@ You can take a bunch of policies and create  a   `input_pipeline`    or a `outpu
 
 To create pipelines using existing policy Go to  `Company Settings` > `Input pipelines`    to create `Input pipelines`   and to create `output pipelines`  go to  `Company Settings` > `Output pipelines`. 
 
-You have few options like `Name`, `Execution` , `Polcies` and `Response`.   
+You have a few options like `Name`, `Execution` , `Policies` and `Response`.   
 
 `Name` : Name of the pipeline, you could use any pipeline name 
-`Execution` : Parallel or Sequential, Currently we support only sequential which means each policy is executed sequentially 
+`Execution` : Parallel or Sequential. Currently we support only sequential which means each policy is executed sequentially 
 `Policy` : Select which policies this pipeline should contain. The sequence of policy selected is the sequence in which the policies are executed 
 `Response` : It determines the response for failed validation.   
 
