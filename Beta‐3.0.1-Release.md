@@ -10,7 +10,7 @@ We are shipping in a few improvements and bug fixes.
 
 2. The VDS Management  now had filtering. You can filter in the API as well. Sample Filtering below: 
 
-![VDS Filtering GIF](https://dwassets.blob.core.windows.net/assets/release_notes_media/beta-3.0.1/VDS%20filtering.gif)
+![VDS Filtering GIF](https://dwassets.blob.core.windows.net/assets/release_notes_media/beta-3.0.1/VDS-filtering.gif)
 
 3. Reset Password enabled on login! You will recieve a OTP on your registered email_id. 
 
