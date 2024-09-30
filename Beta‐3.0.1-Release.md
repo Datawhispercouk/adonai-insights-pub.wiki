@@ -1,4 +1,4 @@
-# AdonAI Insights- API Release  `Beta-3.0.1`  
+# Datawhisper Insights- API Release  `Beta-3.0.1`  
 
 # What's New ? :star: 
 We are shipping in a few improvements and bug fixes. 
