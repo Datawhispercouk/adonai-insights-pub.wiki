@@ -96,6 +96,11 @@ Response Body:
 }
 ```
 
+# Guardianshield Custom Policies 
+
+Now you are not restricted by Pre configured Guardianshield Policies. You can create own policies under custom policies with custom system prompts. The Rest of the process is same as using other policies. You can see a short demo below! 
+
+![custom policies](https://storage.googleapis.com/datawhisper-public-media/Guardian%20shield%20custom%20prompt.gif)
 
 
 
