@@ -29,6 +29,44 @@ Need assistance? We're here to help you fine-tune the parameters for your use ca
 
 ***
 
+## Changes: 
+
+1. API `GET /sessionservice/session/{session_id}.` has new keys on the `feedback` key: 
+
+``` json
+{
+            "_id": "678f91b0e2395527cfe2346f",
+            "author": "AI",
+            "content": "Hello! How can I assist you today? If you have any questions or need help with payment processing or terminal setup, feel free to let me know!",
+            "channel": "rag",
+            "feedback": {
+                "feedback_id": "8741-1242-6085",               # new key
+                "rating": 1,                                    
+                "user_comment": "lkasjdjkadjada",
+                "Timestamp": "2025-01-21T12:23:12.723175"      # new key
+            },
+            "metadata": {
+                "references": [],
+                "safeguard": {
+                    "input_validation": [
+                        {
+                            "policy": "custom_val",
+                            "validation_passed": true,
+                            "suggested_changes": null,
+                            "error": ""
+                        }
+                    ],
+                    "output_validation": []
+                },
+                "contexts": "No relevant context found"
+            },
+            "Timestamp": "2025-01-21T12:23:12.723175",
+            "session_id": "9997-7444-1899",
+            "message_id": "6089-2992-9312-AI-AI-AI-AI-AI"
+        }
+
+```
+
 
 This Release will be deployed on `6:00 PM UK Time, 31st January 2025`.  
 
